@@ -1,5 +1,10 @@
 *.box
+*.raw
+*.vdi
+*.vmdk
+*.ovf
 packer_cache/
 output-*/
 output/
 .vagrant/
+.env
