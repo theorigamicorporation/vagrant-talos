@@ -49,7 +49,7 @@ variable "hcp_client_secret" {
 
 variable "box_version" {
   type    = string
-  default = "1.0.0"
+  default = "2.0.0"
 }
 
 variable "publish" {
@@ -78,7 +78,7 @@ source "virtualbox-ovf" "talos" {
   ]
 
   shutdown_command = ""
-  shutdown_timeout = "30m"
+  shutdown_timeout = "5m"
 }
 
 build {
@@ -105,7 +105,7 @@ build {
       content {
         box_tag             = "theorigamicorporation/talos-virtualbox"
         version             = var.box_version
-        version_description = "Talos Linux ${var.talos_version} — single-node Kubernetes cluster for VirtualBox."
+        version_description = "Talos Linux ${var.talos_version} for VirtualBox. Boots in maintenance mode — apply your own machine config via talosctl apply-config --insecure."
         client_id           = var.hcp_client_id
         client_secret       = var.hcp_client_secret
         no_release          = false

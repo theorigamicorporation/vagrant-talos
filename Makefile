@@ -24,8 +24,9 @@ publish: prep init
 test: $(BOX_FILE)
 	vagrant box add --force --name $(BOX_NAME) $(BOX_FILE)
 	vagrant up
-	talosctl --talosconfig output/talosconfig --endpoints 127.0.0.1 --nodes 127.0.0.1 health
-	kubectl --kubeconfig output/kubeconfig get nodes
+	@echo "==> Checking maintenance API on 127.0.0.1:50000..."
+	@timeout 60 bash -c 'until nc -z 127.0.0.1 50000 2>/dev/null; do sleep 2; done'
+	talosctl --insecure --nodes 127.0.0.1 version
 	vagrant destroy -f
 	vagrant box remove -f $(BOX_NAME)
 
